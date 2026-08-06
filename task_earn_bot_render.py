@@ -51,7 +51,8 @@ def hist(uid,t): DB.execute('INSERT INTO history(user_id,text,created) VALUES(?,
 def menu(): return M([[B('🟢 𝗧𝗔𝗦𝗞 & 𝗘𝗔𝗥𝗡','tasks'),B('📦 𝗛𝗜𝗦𝗧𝗢𝗥𝗬','history')],[B('👤 𝗔𝗖𝗖𝗢𝗨𝗡𝗧','account'),B('💰 𝗖𝗛𝗘𝗖𝗞','balance')],[B('🎁 𝗥𝗘𝗙𝗘𝗥 & 𝗘𝗔𝗥𝗡','refer')],[B('💸 𝗪𝗜𝗧𝗛𝗗𝗥𝗔𝗪','withdraw'),B('🆘 𝗦𝗨𝗣𝗣𝗢𝗥𝗧','support')],[B('📘 𝗛𝗢𝗪 𝗧𝗢 𝗨𝗦𝗘','howto'),B('📜 𝗧&𝗖','terms')]])
 def back(): return M([[B('🏠 𝗠𝗔𝗜𝗡 𝗠𝗘𝗡𝗨','home')]])
 def adminmenu(): return M([[B('➕ 𝗔𝗗𝗗 𝗧𝗔𝗦𝗞','aadd'),B('📋 𝗧𝗔𝗦𝗞𝗦','atasks')],[B('💸 𝗪𝗜𝗧𝗛𝗗𝗥𝗔𝗪𝗔𝗟𝗦','awith'),B('📊 𝗦𝗧𝗔𝗧𝗦','astats')],[B('🎁 𝗥𝗘𝗙𝗘𝗥𝗥𝗔𝗟','aref'),B('📢 𝗕𝗥𝗢𝗔𝗗𝗖𝗔𝗦𝗧','abcast')],[B('🔎 𝗨𝗦𝗘𝗥','auser'),B('⚙️ 𝗦𝗘𝗧𝗧𝗜𝗡𝗚𝗦','aset')],[B('🛠️ 𝗠𝗔𝗜𝗡𝗧𝗘𝗡𝗔𝗡𝗖𝗘','amaint')]])
-def admin(q): return q.from_user.id==OWNER
+def admin(q):
+    return q.effective_user and q.effective_user.id == OWNER
 
 async def start(upd,ctx):
  ref=None
