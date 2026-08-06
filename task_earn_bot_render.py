@@ -1,15 +1,22 @@
 import os, asyncio, logging, sqlite3
 from datetime import datetime
 from aiohttp import web
-from telegram import Update, InlineKeyboardButton as B, InlineKeyboardMarkup as M
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup as M
 from telegram.constants import ParseMode
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, MessageHandler, ContextTypes, filters
+
+# All bot menu buttons use callback_data (not url). Telegram rejects values like 'tasks' as URLs.
+def B(text, data):
+    return InlineKeyboardButton(text=text, callback_data=data)
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s | %(levelname)s | %(name)s | %(message)s')
 log=logging.getLogger('taskbot')
 TOKEN=('8565442556:AAGl2CnCOzevbCHZrRLRvHAXmaABt1C74Lo').strip()
 OWNER=('8693932471')
 PORT=int(os.getenv('PORT','10000'))
+BASE=os.getenv('WEBHOOK_URL','').rstrip('/') or os.getenv('RENDER_EXTERNAL_URL','').rstrip('/')
+PATH='/telegram/webhook'
+DB=sqlite3.connect('task_earn.db',check_same_thread=False); DB.row_factory=sqlite3.Row
 BASE=os.getenv('WEBHOOK_URL','').rstrip('/') or os.getenv('RENDER_EXTERNAL_URL','').rstrip('/')
 PATH='/telegram/webhook'
 DB=sqlite3.connect('task_earn.db',check_same_thread=False); DB.row_factory=sqlite3.Row
