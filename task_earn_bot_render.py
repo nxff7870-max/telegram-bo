@@ -12,7 +12,7 @@ def B(text, data):
 logging.basicConfig(level=logging.INFO, format='%(asctime)s | %(levelname)s | %(name)s | %(message)s')
 log=logging.getLogger('taskbot')
 TOKEN=('8565442556:AAGl2CnCOzevbCHZrRLRvHAXmaABt1C74Lo').strip()
-OWNER=('8693932471')
+OWNER = 8693932471
 PORT=int(os.getenv('PORT','10000'))
 BASE=os.getenv('WEBHOOK_URL','').rstrip('/') or os.getenv('RENDER_EXTERNAL_URL','').rstrip('/')
 PATH='/telegram/webhook'
