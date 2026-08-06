@@ -7,8 +7,8 @@ from telegram.ext import Application, CommandHandler, CallbackQueryHandler, Mess
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s | %(levelname)s | %(name)s | %(message)s')
 log=logging.getLogger('taskbot')
-TOKEN=os.getenv('8565442556:AAGl2CnCOzevbCHZrRLRvHAXmaABt1C74Lo','').strip()
-OWNER=int(os.getenv('8693932471','0'))
+TOKEN=('8565442556:AAGl2CnCOzevbCHZrRLRvHAXmaABt1C74Lo').strip()
+OWNER=('8693932471')
 PORT=int(os.getenv('PORT','10000'))
 BASE=os.getenv('WEBHOOK_URL','').rstrip('/') or os.getenv('RENDER_EXTERNAL_URL','').rstrip('/')
 PATH='/telegram/webhook'
